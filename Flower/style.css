@@ -1,0 +1,688 @@
+
+:root {
+  --accent: #222;
+  --text: #222;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+/* ヘッダー */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  z-index: 50;
+}
+.brand { font-weight: 700; letter-spacing: .02em; }
+.nav { display: flex; gap: 16px; }
+.nav a { text-decoration: none; color: #333; font-weight: 600; font-size: 0.95rem; }
+.nav a:hover { opacity: .7; }
+
+/* パネル／全画面セクション */
+main { scroll-snap-type: y mandatory; overflow-x: hidden; }
+section.panel {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  isolation: isolate;
+}
+
+/* ヒーロー背景：左右2列の縦スクロール */
+.stack {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: scroll var(--speed, 90s) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.col img { width: 100%; height: 50vh; object-fit: cover; border-radius: 12px; }
+@keyframes scroll {
+  0% { transform: translate3d(0,0,0); }
+  100% { transform: translate3d(0,-50%,0); }
+}
+
+/* ヒーローの中央テキスト */
+.hero-inner {
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 .5rem; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.lead { font-size: clamp(1rem, 2.6vw, 1.25rem); margin: 0; line-height: 1.7; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+
+/* テキスト主体の面 */
+.content { background: #fff; color: #222; display: grid; place-items: center; padding: 88px 20px 32px; }
+.content .wrap { max-width: 960px; width: min(960px, 92vw); }
+
+/* Lineup：横スクロール */
+.lineup-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.lineup-carousel::-webkit-scrollbar { display: none; }
+.card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+  border: 1px solid #eee; border-radius: 16px; padding: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.04);
+  background: #fff;
+}
+.card img { width: 100%; border-radius: 12px; display: block; }
+.card h3 { margin: 8px 0 4px; }
+.muted { color: #666; font-size: .95rem; }
+
+/* 左下の矢印（細め、丸囲みなし） */
+.arrow {
+  position: absolute; bottom: 20px; left: 20px;
+  background: none; border: none; color: #333;
+  font-size: 2rem; font-weight: 300; cursor: pointer; z-index: 10;
+  outline: none; -webkit-tap-highlight-color: transparent;
+}
+.arrow.right { left: 60px; }
+.arrow:hover { opacity: 0.7; }
+.arrow:focus { outline: none; }
+
+/* フッター */
+footer { background: #111; color: #fff; padding: 32px 16px; text-align: center; }
+
+/* モバイル */
+@media (max-width: 640px) {
+  .site-header { height: 52px; }
+  main { scroll-snap-type: y proximity; }
+  .col img { height: 40vh; }
+}
+.hero-inner {
+  position: absolute;  /* sectionの中で絶対配置にする */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 中央に持ってくる */
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+  z-index: 2;
+}
+/* ===== セクションのフェード＆スライド演出 ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lineup 内のカードは少しだけ遅れて出す（おしゃれ演出） */
+.reveal.is-visible .card {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  opacity: 1;
+  transform: none;
+}
+.lineup-carousel .card {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* アニメを好まないユーザー設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .lineup-carousel .card {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* 列の素の隙間をやめて、自分でコントロール */
+.col { gap: 0; }
+
+/* 画像はインラインの隙間を消すために block に */
+.col img {
+  display: block;
+  width: 100%;
+  height: 50vh;           /* 既存値のままでOK */
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* 画像同士の間隔は margin で統一（例：16px） */
+.col img + img { margin-top: 16px; }
+
+/* 背景色が覗いても気にならないように */
+.stack { background: #a3c9d2d9; }  /* お好みで #111 でも */
+/* 上下フェード（列全体に薄いグラデ） */
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; height: 40px;
+  pointer-events: none; z-index: 1;
+}
+.stack::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent);
+}
+.stack::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+}
+/* 画像の上下をうっすら馴染ませる（対応良好） */
+.col img {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+          mask-image: linear-gradient(to bottom,
+      transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+}
+/* ========== 基本 ========== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  scroll-behavior: smooth;
+}
+
+/* ========== ヘッダー ========== */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  z-index: 50;
+}
+.brand { font-weight: 700; letter-spacing: .02em; }
+.nav { display: flex; gap: 16px; }
+.nav a { text-decoration: none; color: #333; font-weight: 600; font-size: .95rem; }
+.nav a:hover { opacity: .7; }
+
+/* ========== セクション共通 ========== */
+main { overflow-x: hidden; }
+section.panel {
+  position: relative; height: 100vh;
+  display: grid; place-items: center;
+  color: #fff;
+}
+.bg-cover {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ヒーロー中央テキスト */
+.hero-inner {
+  text-align: center;
+  padding: 0 20px; max-width: 900px; z-index: 2;
+}
+h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 .5rem; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.lead { font-size: clamp(1rem, 2.6vw, 1.25rem); margin: 0; line-height: 1.7; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+/* ========== ヒーロー：左全面に縦2列の無限スクロール画像 ========== */
+.stack {
+  position: absolute; inset: 0; overflow: hidden; z-index: -1;
+  display: grid; grid-template-columns: 1fr 1fr; background: #000; /* 継ぎ目ケア */
+}
+.col { display: flex; flex-direction: column; gap: 0;
+  animation: scroll var(--speed, 90s) linear infinite;
+  will-change: transform; backface-visibility: hidden;
+}
+.col img {
+  display: block;
+  width: 100%;
+  height: 50vh;           /* 同じ高さで揃える */
+  object-fit: cover;
+  border-radius: 12px;
+}
+/* 画像間の間隔を margin で統一 */
+.col img + img { margin-top: 16px; }
+
+/* 上下フェードで“ぱつん”回避 */
+.stack::before, .stack::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 40px; z-index: 1; pointer-events: none;
+}
+.stack::before { top: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent); }
+.stack::after  { bottom: 0; background: linear-gradient(to top, rgba(0,0,0,.35), transparent); }
+
+/* 各画像の端もほんのり馴染ませる（対応良好） */
+.col img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+}
+@keyframes scroll {
+  0%   { transform: translate3d(0,0,0); }
+  100% { transform: translate3d(0,-50%,0); } /* 画像を上下2倍にしているので -50% で継ぎ目ナシ */
+}
+
+/* ========== コンテンツ面 ========== */
+.content {
+  background: #fff; color: #222;
+  display: grid; place-items: center;
+  padding: 88px 20px 32px; /* ヘッダー分余白 */
+}
+.wrap { max-width: 960px; width: min(960px, 92vw); }
+.muted { color: #666; font-size: .95rem; }
+
+/* ========== Lineup（横スクロール） ========== */
+.lineup-carousel {
+  display: flex; gap: 16px;
+  overflow-x: auto; padding: 6px 2px 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.lineup-carousel::-webkit-scrollbar { display: none; }
+
+.card {
+  flex: 0 0 240px; scroll-snap-align: start;
+  border: 1px solid #eee; border-radius: 16px; padding: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.04); background: #fff;
+}
+.card img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
+.card h3 { margin: 4px 0; }
+
+/* ========== 矢印（左下／細め） ========== */
+.arrow {
+  position: absolute; bottom: 20px; background: none; border: none;
+  color: #333; font-size: 2rem; font-weight: 300; cursor: pointer; z-index: 10;
+}
+.arrow:hover { opacity: .7; }
+.arrow.left  { left: 20px; }
+.arrow.right { left: 60px; }
+
+/* ========== フッター ========== */
+footer { background: #111; color: #fff; padding: 32px 16px; text-align: center; }
+
+/* ========== レスポンシブ ========== */
+@media (max-width: 640px) {
+  .site-header { height: 52px; }
+  .card { flex-basis: 220px; }
+  .card img { height: 140px; }
+}
+/* --- Fix: Lineup が見えない問題の強制解除 --- */
+.lineup-carousel .card {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* ==== Visibility Rescue: まずは全部見えるようにする ==== */
+.reveal,
+.reveal .lineup-carousel .card,
+.content,
+.panel {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 念のため高さも確保（コンテンツが潰れて見えないの防止） */
+.content { min-height: 60vh; }
+
+/* Lineupのカードは常に見える状態に */
+.lineup-carousel .card { opacity: 1 !important; transform: none !important; }
+/* ===== ヒーロー split レイアウト ===== */
+.hero-split { 
+  background: #fff; 
+  color: #222; 
+}
+.hero-split .hero-grid {
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: min(40vw, 480px) 1fr; /* 左レール幅 */
+  gap: 0;
+}
+
+/* 左の縦スライドレール */
+.vrail {
+  position: relative;
+  overflow: hidden;
+  padding: 24px; /* 余白（角丸を活かす） */
+}
+.vrail-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: vrail-scroll var(--speed, 50s) linear infinite;
+  will-change: transform;
+}
+.vrail-track img {
+  width: 100%;
+  height: 22vh;              /* 4枚＋隙間が気持ちよく収まる目安 */
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* 連続スクロール（同じ並びを2回書いてる前提で -50% でループ） */
+@keyframes vrail-scroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* 右側：テキストを中央に */
+.hero-copy {
+  display: grid;
+  place-items: center;       /* 縦横中央 */
+  text-align: center;
+  padding: 0 20px;
+}
+.hero-copy h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 0 0 .5rem;
+}
+.hero-copy .lead {
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* 上下フェードで“ぱつん”軽減（任意。要らなければ消してOK） */
+.vrail::before, .vrail::after {
+  content: "";
+  position: absolute; left: 24px; right: 24px; height: 40px; pointer-events: none;
+}
+.vrail::before { top: 24px;    background: linear-gradient(to bottom, rgba(255,255,255,.9), transparent); }
+.vrail::after  { bottom: 24px; background: linear-gradient(to top,    rgba(255,255,255,.9), transparent); }
+
+/* モバイルでは上下に並べ替え（画像→テキスト） */
+@media (max-width: 720px) {
+  .hero-split .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 48vh 1fr;
+  }
+  .vrail { padding: 16px; }
+  .vrail::before, .vrail::after { left: 16px; right: 16px; }
+  .vrail-track img { height: 20vh; }
+}
+/* ===== Hero：左レール + 画面中央テキスト ===== */
+.hero-vsplit {
+  position: relative;
+  background: #fff;
+  color: #222;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 左の縦スライド。モバイルでも中央に被らない幅に */
+.vrail {
+  position: absolute;
+  inset: 0 auto 0 0;               /* 左から右方向へ広がらない */
+  width: clamp(120px, 28vw, 420px);/* 中央(50vw)に被らない幅設定 */
+  padding: 24px 16px;
+  z-index: 1;
+  pointer-events: none;            /* 誤タップ防止（必要なら削除） */
+}
+.vrail-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: vrail-scroll var(--speed, 45s) linear infinite;
+  will-change: transform;
+}
+.vrail-track img {
+  width: 100%;
+  aspect-ratio: 2 / 3;             /* 縦長（ポートレート比） */
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* 継ぎ目なしスクロール（同じ並びを2回 → -50%でループ） */
+@keyframes vrail-scroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* 上下フェードで“ぱつん”を軽減（不要なら削除OK） */
+.vrail::before, .vrail::after {
+  content: "";
+  position: absolute;
+  left: 16px; right: 16px; height: 44px; pointer-events: none;
+}
+.vrail::before { top: 0;    background: linear-gradient(to bottom, rgba(255,255,255,.95), transparent); }
+.vrail::after  { bottom: 0; background: linear-gradient(to top,    rgba(255,255,255,.95), transparent); }
+
+/* 文字を画面の幾何学的な中心に固定（レールと独立） */
+.hero-center {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%); /* 真の中央 */
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+  z-index: 2;                        /* レールより手前 */
+}
+.hero-center h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 0 0 .5rem;
+}
+.hero-center .lead {
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  margin: 0; line-height: 1.7;
+}
+
+/* モバイル微調整：さらに被らないよう幅を絞る */
+@media (max-width: 480px) {
+  .vrail { width: 34vw; padding: 12px 8px; }
+  .vrail::before, .vrail::after { left: 8px; right: 8px; height: 32px; }
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ===== Lineup ホバー演出（ふわっと） ===== */
+@media (hover:hover) and (pointer:fine) {
+  .lineup-carousel .card {
+    transform: translateZ(0);
+    transition:
+      transform .45s cubic-bezier(.2,.6,.2,1),
+      box-shadow .45s cubic-bezier(.2,.6,.2,1),
+      filter .45s ease;
+    will-change: transform, box-shadow, filter;
+  }
+  .lineup-carousel .card img {
+    transition: transform .6s ease, opacity .6s ease;
+  }
+  .lineup-carousel .card:hover,
+  .lineup-carousel .card:focus-visible {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.06);
+    filter: saturate(1.05);
+  }
+  .lineup-carousel .card:hover img,
+  .lineup-carousel .card:focus-visible img {
+    transform: scale(1.05);
+    opacity: .98; /* ほんの少しだけ柔らかく */
+  }
+}
+
+/* キーボード操作でも“ふわっ”を再現 */
+.lineup-carousel .card:focus-visible {
+  outline: 2px solid rgba(0,0,0,.15);
+  outline-offset: 2px;
+}
+
+/* 動きが苦手な人向け：モーション軽減 */
+@media (prefers-reduced-motion: reduce) {
+  .lineup-carousel .card,
+  .lineup-carousel .card img {
+    transition: none;
+  }
+}
+/* ===== 購入ボタン ===== */
+.buy-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 16px;
+  background: #fffaf0; /* 優しいピンク */
+  color: #b22222;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.25s ease;
+}
+
+/* ホバー時の演出 */
+.buy-btn:hover,
+.buy-btn:focus-visible {
+  background: #b22222;
+    color: #fffaf0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* スマホなどでタップ感を */
+.buy-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+#about {
+  background: #fdfcf9; /* ほんのりオフホワイト */
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+#about h2 {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  font-family: "Times New Roman", serif;
+  letter-spacing: 2px;
+}
+
+#about p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #333;
+}
+.sns-links {
+  margin-top: 1em;
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+}
+
+.sns-btn {
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  border-radius: 999px;
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.sns-btn:hover {
+  background: #b22222;
+  transform: translateY(-2px);
+}
+.sns-links {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.sns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e9cf0b;
+  color: #fff;
+  font-size: 1.4rem;
+  transition: all 0.3s ease;
+}
+
+.sns-btn:hover,
+.sns-btn:focus-visible {
+  background: #272626;
+  transform: translateY(-2px);
+}
+.sns-links a {
+  font-size: 2rem;       /* アイコンの大きさ */
+  color: #555;           /* 薄い黒（グレー） */
+  margin: 0 10px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.sns-links a:hover {
+  color: #222;           /* ホバーで濃い黒 */
+  transform: scale(1.2); /* ホバーでふわっと拡大 */
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+footer a.email {
+  color: #ffffff;
+  text-decoration: none;
+  margin-top: 8px;
+  display: inline-block;
+  transition: color 0.3s;
+}
+
+footer a.email:hover {
+  color: #d25877; /* ワインレッドっぽい色 */
+}
+.arrow {
+  position: absolute;
+  bottom: -20px; /* ← マイナスにするとカードの下に出せる */
+  background: rgba(255,255,255,0.8);
+  border: none;
+  font-size: 1.2rem; /* ← 矢印小さめ */
+  padding: 6px 10px; /* ← 余白も少し小さめ */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}

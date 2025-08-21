@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>petite boucle – 架空ショップ</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">petite boucle</div>
+    <nav class="nav" aria-label="主要">
+      <a href="#hero">Home</a>
+      <a href="#lineup">Lineup</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <!-- 1面目：白背景／左に縦スライド、文字は画面ド真ん中 -->
+<section id="hero" class="panel hero-vsplit">
+  <!-- 左：縦スライド（同じ並びを2回で継ぎ目なし） -->
+  <div class="vrail" aria-hidden="true">
+    <div class="vrail-track" style="--speed: 45s">
+      <!-- セット1 -->
+      <img src="bouquet-01.jpeg" alt="">
+      <img src="bouquet-02.jpeg" alt="">
+      <img src="bouquet-03.jpeg" alt="">
+      <img src="bouquet-04.jpeg" alt="">
+      <!-- セット2（同じ順で複製） -->
+      <img src="bouquet-01.jpeg" alt="">
+      <img src="bouquet-02.jpeg" alt="">
+      <img src="bouquet-03.jpeg" alt="">
+      <img src="bouquet-04.jpeg" alt="">
+    </div>
+  </div>
+
+  <!-- 文字：画面の幾何学的な中心に固定 -->
+  <div class="hero-center">
+    <h1>petite boucle</h1>
+    <p class="lead">小さな花の輪が、想いを結ぶ</p>
+  </div>
+</section>
+
+    <!-- 2面目：本日のおすすめ -->
+    <section class="panel bg-cover" style="background-image: url('osusume.jpeg');">
+      <div class="hero-inner">
+        <h1>May your days be filled with smiles.</h1>
+        <p class="lead">A little bloom can make a big difference.</p>
+      </div>
+    </section>
+
+    <!-- 3面目：Lineup（横スクロール） -->
+    <section id="lineup" class="content" style="position: relative;">
+      <div class="wrap">
+        <h2>Lineup</h2>
+        <div class="lineup-carousel" id="carousel">
+          <div class="card">
+            <img src="gift-01.jpeg" alt="可愛い花束1" />
+            <h3>Blue and Pink</h3>
+            <p class="muted">大人気カラー</p>
+            <p>¥4,500</p>
+            <button class="buy-btn">購入する</button>
+          </div>
+          <div class="card">
+            <img src="gift-02.jpeg" alt="可愛い花束2" />
+            <h3>Green and Pink</h3>
+            <p class="muted">華やかな特別サイズ</p>
+            <p>¥5,500</p>
+            <button class="buy-btn">購入する</button>
+          </div>
+          <div class="card">
+            <img src="gift-03.jpeg" alt="可愛い花束3" />
+            <h3>Special Gift</h3>
+            <p class="muted">大切な日に贈る華やかな花束</p>
+            <p>¥4,500</p>
+            <button class="buy-btn">購入する</button>
+          </div>
+          <div class="card">
+            <img src="gift-11.jpeg" alt="可愛い花束4" />
+            <h3>Bright Smile</h3>
+            <p class="muted">笑顔を届けるビタミンカラー</p>
+            <p>¥6,800</p>
+            <button class="buy-btn">購入する</button>
+          </div>
+          <div class="card">
+            <img src="gift-44.jpeg" alt="可愛い花束5" />
+            <h3>Romantic Blue</h3>
+            <p class="muted">特別なギフト</p>
+            <p>¥7,200</p>
+            <button class="buy-btn">購入する</button>
+          </div>
+          <div class="card">
+            <img src="gift-55.jpeg" alt="可愛い花束6" />
+            <h3>Fresh Morning</h3>
+            <p class="muted">爽やかな朝にぴったり</p>
+            <p>¥6,800</p>
+            <button class="buy-btn">購入する</button>
+          </div>
+        </div>
+      </div>
+      <!-- 矢印 -->
+      <button class="arrow left" onclick="scrollCarousel(-1)" aria-label="左にスクロール">←</button>
+      <button class="arrow right" onclick="scrollCarousel(1)" aria-label="右にスクロール">→</button>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="content">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>
+      petite boucle（プティ ブークル）は、フランス語で「小さな輪」を意味します。<br>
+      その名の通り、ひとつひとつの小さな花束が人と人との想いを結び、
+      日常に温かなつながりをもたらすことを願って生まれました。<br><br>
+      季節ごとの花々を大切に選び、贈る人・贈られる人の心に寄り添う
+      優しいデザインをお届けします。
+    </p>
+  </div>
+</section>
+
+    
+   <!-- Contact -->
+<section id="contact" class="content">
+  <div class="wrap" style="text-align:center;">
+    <h2>Contact</h2>
+    
+    <div class="sns-links">
+      <a href="https://x.com/HANA__BRAVE/" target="_blank" aria-label="Twitter">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://www.instagram.com/hana_brave_official/" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+     <a href="mailto:info@petite-boucle.com" aria-label="Email">
+  <i class="fas fa-envelope"></i>
+</a>
+
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer>
+  <div>© petite boucle</div>
+
+</footer>
+
+
+
+  <script>
+    function scrollCarousel(direction) {
+      const carousel = document.getElementById('carousel');
+      const card = carousel.querySelector('.card');
+      const gap = 16; // CSSのgapと揃える
+      const move = card.offsetWidth + gap;
+      carousel.scrollBy({ left: direction * move, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+<script>
+  // フェードインさせたい要素を全部取得
+  
+
+
